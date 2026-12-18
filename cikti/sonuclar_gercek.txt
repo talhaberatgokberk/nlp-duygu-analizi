@@ -1,0 +1,42 @@
+Veri: gercek_urun_yorumlari.csv  |  20000 yorum
+etiket
+negatif    10000
+pozitif    10000 
+
+Ornek on isleme:
+  çaydanlıkla ilgili yapılan yorumlarda akıttığı söyleniyordu.bu yorumu çok dikkate almamıştım.ancak ürünü alıp kullandıktan sonra yanıldığımı anladım.demliği gerçekten akıtıyor.özellikle demlikteki çay fazla olunca çay keyfi eziyete dönüşüyor:)bilgilerinize.. 
+ -> çaydanlıkla ilgili yapılan yorumlarda akıttığı söyleniyordu yorumu dikkate almamıştım ancak ürünü alıp kullandıktan sonra yanıldığımı anladım demliği gerçekten akıtıyor özellikle demlikteki çay fazla olunca çay keyfi eziyete dönüşüyor bilgilerinize 
+
+============================================================ 
+SVM (LinearSVC)  (5 katli capraz dogrulama)
+
+              precision    recall  f1-score   support
+
+     negatif      0.854     0.852     0.853     10000
+     pozitif      0.852     0.854     0.853     10000
+
+    accuracy                          0.853     20000
+   macro avg      0.853     0.853     0.853     20000
+weighted avg      0.853     0.853     0.853     20000
+
+============================================================
+Random Forest  (5 katli capraz dogrulama)
+
+              precision    recall  f1-score   support
+
+     negatif      0.828     0.832     0.830     10000
+     pozitif      0.831     0.828     0.829     10000
+
+    accuracy                          0.830     20000
+   macro avg      0.830     0.830     0.830     20000
+weighted avg      0.830     0.830     0.830     20000
+
+============================================================ 
+Hold-out dogrulugu (SVM, %25 test): 0.848  (5000 test yorumu)
+
+Pozitife en cok katki yapan terimler: mükemmel, harika, memnunum, ederim, tavsiye ederim, şık, gerçekten, gayet, başarılı, düşünmeden
+Negatife en cok katki yapan terimler: kötü, değil, iade, fakat, ancak, kalitesiz, etmiyorum, tavsiye etmiyorum, beğenmedim, degil 
+
+'Ürün harika, çok memnun kaldım'              -> pozitif
+'Berbat, parasına değmez'                     -> negatif
+'Kargo geç geldi ama ürün güzel'              -> pozitif

@@ -1,0 +1,42 @@
+Veri: sentetik_yorumlar.csv  |  1174 yorum
+etiket
+pozitif    613
+negatif    561 
+
+Ornek on isleme:
+  Fiyatına bakınca blender çok başarısız. 
+ -> fiyatına bakınca blender başarısız 
+
+============================================================ 
+SVM (LinearSVC)  (5 katli capraz dogrulama)
+
+              precision    recall  f1-score   support
+
+     negatif      0.915     0.882     0.898       561
+     pozitif      0.896     0.925     0.910       613
+
+    accuracy                          0.905      1174
+   macro avg      0.905     0.904     0.904      1174
+weighted avg      0.905     0.905     0.904      1174
+
+============================================================ 
+Random Forest  (5 katli capraz dogrulama)
+
+              precision    recall  f1-score   support
+
+     negatif      0.919     0.895     0.907       561
+     pozitif      0.906     0.928     0.917       613
+
+    accuracy                          0.912      1174
+   macro avg      0.913     0.912     0.912      1174
+weighted avg      0.912     0.912     0.912      1174
+
+============================================================ 
+Hold-out dogrulugu (SVM, %25 test): 0.895  (294 test yorumu)
+
+Pozitife en cok katki yapan terimler: beğendim, teşekkürler, hızlı, kötü değil, telefon rezalet, ürün memnun, sorunsuz, aldım blender, ederim, tavsiye ederim
+Negatife en cok katki yapan terimler: almam, pişmanım, montaj fena, kırılgan, iyi değil, tavsiye etmem, etmem, tasarım beklediğimden, başarısız, beklediğimden kötü 
+
+'Ürün harika, çok memnun kaldım'              -> pozitif
+'Berbat, parasına değmez'                     -> negatif
+'Kargo geç geldi ama ürün güzel'              -> pozitif
